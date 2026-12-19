@@ -1209,6 +1209,8 @@ html.reduce-motion .marquee__track { animation: none; }
 .hoodie__meta a, .cline__name { position: relative; }
 .hoodie__meta a::before, .cline__name::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }
 .hoodie__viewport { flex: 1; display: flex; margin-top: 24px; min-height: 0; }
+/* pinned row: the browser keeps vertical panning, sideways swipes go to home.js */
+html:not(.hoodie-native) .hoodie__viewport { touch-action: pan-y; }
 .hoodie__track {
   display: flex;
   gap: 24px;

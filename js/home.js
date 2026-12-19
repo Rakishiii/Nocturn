@@ -225,20 +225,54 @@
     var max = hViewport.scrollWidth - hViewport.clientWidth;
     hFill.style.transform = 'scaleX(' + (max > 0 ? hViewport.scrollLeft / max : 0) + ')';
   }
-  // Pinned mode: the row isn't natively scrollable, so Left/Right/Home/End on it scroll the page to a panel's stop.
+  // Pinned mode: the row isn't natively scrollable, so keys and sideways swipes scroll the page to a panel's stop.
   var hoodieST = null, hKey = { to: 0, at: 0 };
+  function hLast() { return hTrack.children.length - 1; }
+  function hGo(to, smooth) {
+    to = Math.max(0, Math.min(hLast(), to));
+    hKey = { to: to, at: Date.now() };
+    // keep the stop 1px inside the pin so the first and last panels stay pinned
+    var top = hoodieST.start + (hoodieST.end - hoodieST.start) * to / hLast();
+    window.scrollTo({ top: Math.max(hoodieST.start + 1, Math.min(hoodieST.end - 1, top)), behavior: smooth ? 'smooth' : 'auto' });
+  }
   hViewport.addEventListener('keydown', function (e) {
-    if (!hoodieST || html.classList.contains('hoodie-native')) return;
-    var last = hTrack.children.length - 1;
+    if (!hoodieST) return;
+    var last = hLast();
     // a quick repeat press counts from the panel we're already scrolling to, not the mid-scroll position
     var cur = Date.now() - hKey.at < 900 ? hKey.to : Math.round(hoodieST.progress * last);
     var to = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: last }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    to = Math.max(0, Math.min(last, to));
-    hKey = { to: to, at: Date.now() };
-    window.scrollTo({ top: hoodieST.start + (hoodieST.end - hoodieST.start) * to / last + 1 });
+    hGo(to);
   });
+  // Sideways swipe on the pinned row: the track follows the finger (pin length equals track travel, so 1px = 1px),
+  // then settles on the next or previous panel. Vertical swipes stay native page scrolls.
+  var sw = null;
+  hViewport.addEventListener('touchstart', function (e) {
+    if (!hoodieST || e.touches.length !== 1) { sw = null; return; }
+    var t = e.touches[0];
+    sw = { x: t.clientX, y: t.clientY, top: window.scrollY, from: Math.round(hoodieST.progress * hLast()), axis: null, dx: 0 };
+  }, { passive: true });
+  hViewport.addEventListener('touchmove', function (e) {
+    if (!sw || !hoodieST) return;
+    var t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (!sw.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      sw.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (sw.axis !== 'x') return;
+    if (e.cancelable) e.preventDefault();
+    sw.dx = dx;
+    window.scrollTo(0, Math.max(hoodieST.start + 1, Math.min(hoodieST.end - 1, sw.top - dx)));
+  }, { passive: false });
+  function swipeEnd() {
+    if (!sw || sw.axis !== 'x' || !hoodieST) { sw = null; return; }
+    var to = Math.abs(sw.dx) > 40 ? sw.from + (sw.dx < 0 ? 1 : -1) : Math.round(hoodieST.progress * hLast());
+    sw = null;
+    hGo(to, true);
+  }
+  hViewport.addEventListener('touchend', swipeEnd);
+  hViewport.addEventListener('touchcancel', swipeEnd);
 
   /* ---------- Lookbook teaser fan targets ---------- */
   var cards = $$('.teaser__card');
@@ -345,7 +379,7 @@
   var mm = gsap.matchMedia();
   mm.add({
     desktop: '(min-width: 900px)', mobile: '(max-width: 899px)',
-    pinned: '(hover: hover) and (pointer: fine)', touch: 'not all and (hover: hover) and (pointer: fine)'
+    touch: 'not all and (hover: hover) and (pointer: fine)'
   }, function (ctx) {
     var mobile = ctx.conditions.mobile;
     var k = mobile ? 0.6 : 1;
@@ -390,21 +424,19 @@
       .to('.explode__specs > div', { opacity: 1, y: 0, duration: 0.4, stagger: 0.08 }, back + 0.9)
       .to({}, { duration: 0.3 });
 
-    // F. hoodie: with a mouse, vertical scroll drives the horizontal track.
-    // On touch, scrolling down to move sideways feels backwards, so the row is a native swipe with snap instead.
-    if (!ctx.conditions.pinned) {
-      html.classList.add('hoodie-native');
-      hViewport.addEventListener('scroll', nativeProgress, { passive: true });
-      nativeProgress();
-    } else {
-      var dist = function () { return Math.max(0, hTrack.scrollWidth - hViewport.clientWidth); };
-      hoodieST = gsap.timeline({
-        scrollTrigger: { trigger: '#hoodie', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true }
-      })
-        .to(hTrack, { x: function () { return -dist(); }, ease: 'none' }, 0)
-        .fromTo(hFill, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
-        .scrollTrigger;
-    }
+    // F. hoodie: the section pins and vertical scroll drives the horizontal track.
+    // On touch a sideways swipe drives it too (handlers above), and scrolling settles on a panel.
+    var dist = function () { return Math.max(0, hTrack.scrollWidth - hViewport.clientWidth); };
+    hoodieST = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#hoodie', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true,
+        // nearest panel, no direction or momentum: entering from above lands on panel 1, a swipe's own settle isn't pushed one further
+        snap: ctx.conditions.touch ? { snapTo: 1 / hLast(), directional: false, inertia: false, duration: { min: 0.2, max: 0.5 }, delay: 0.1, ease: 'power1.inOut' } : false
+      }
+    })
+      .to(hTrack, { x: function () { return -dist(); }, ease: 'none' }, 0)
+      .fromTo(hFill, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
+      .scrollTrigger;
 
     // G. teaser cards fan out as the section scrolls in
     var fan = fanned(mobile);
@@ -418,14 +450,8 @@
         scrollTrigger: { trigger: '.teaser__stage', start: 'top 85%', end: 'center 55%', scrub: 1 }
       });
 
-    // gsap reverts its own tweens and pins; undo the native-swipe setup by hand
-    return function () {
-      hoodieST = null;
-      html.classList.remove('hoodie-native');
-      hViewport.removeEventListener('scroll', nativeProgress);
-      hViewport.scrollLeft = 0;
-      hFill.style.transform = '';
-    };
+    // gsap reverts its own tweens and pins
+    return function () { hoodieST = null; };
   });
 
   // Pinned sections measure text: re-measure once the web fonts land.
