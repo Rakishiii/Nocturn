@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookbook | NOCTURN</title>
+<meta name="description" content="Night Shift, the NOCTURN Drop 07 lookbook.">
+<meta name="theme-color" content="#1c1c1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Big+Shoulders+Stencil+Display:wght@800&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231c1c1a%27/%3E%3Cpath d=%27M8 25V7h4l8 11V7h4v18h-4l-8-11v11z%27 fill=%27%23ff4f00%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="js/products.js"></script>
+<script defer src="js/art.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/lookbook.js"></script>
+</head>
+<body data-page="lookbook">
+<main id="main" class="lb">
+  <header class="lb-head container">
+    <span class="tape tape--lg lb-head__tape" aria-hidden="true">Drop 07</span>
+    <h1 class="lb-head__title">Night Shift, <span class="lb-head__sub">the lookbook</span></h1>
+    <div class="lb-head__meta mono">
+      <p>9 looks. Shot between 01:00 and 05:00.</p>
+      <p class="lb-head__note">Swap these frames for your own photos later.</p>
+    </div>
+    <span class="sticker sticker--signal sticker--round lb-head__sticker" aria-hidden="true">Batch 07 / 500 pairs</span>
+  </header>
+
+  <ul class="lb-grid container" id="lb-grid" role="list"></ul>
+</main>
+
+<dialog class="lb-dialog" id="lb-dialog" aria-labelledby="lb-dialog-title">
+  <div class="lb-dialog__inner">
+    <div class="lb-dialog__head">
+      <div>
+        <p class="mono lb-dialog__kicker" id="lb-dialog-kicker"></p>
+        <h2 class="lb-dialog__title" id="lb-dialog-title"></h2>
+      </div>
+      <button class="lb-dialog__close mono" type="button" data-close>Close</button>
+    </div>
+    <ul class="lb-dialog__items" id="lb-dialog-items" role="list"></ul>
+    <div class="lb-dialog__foot">
+      <p class="mono lb-dialog__total" id="lb-dialog-total"></p>
+      <button class="btn btn--primary btn--lg" type="button" id="lb-add-all" data-cursor="Add">Add all to cart</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTURN | Drop 07: Night Shift</title>
+<meta name="description" content="NOCTURN Drop 07: Night Shift. The NX-07 Runner, built in seven layers. 500 pairs.">
+<meta name="theme-color" content="#1c1c1a">
+<script>
+  /* Decide before first paint: preloader once per session, hero hidden until its intro runs. */
+  (function () {
+    var d = document.documentElement;
+    try {
+      // ?reduced persists for the tab, ?reduced=0 clears it (same rule as js/ui.js)
+      var m = /[?&]reduced(?:=([^&]*))?(?:&|$)/.exec(location.search);
+      if (m) { if (m[1] === '0') sessionStorage.removeItem('nocturn-reduced'); else sessionStorage.setItem('nocturn-reduced', '1'); }
+      if (sessionStorage.getItem('nocturn-preloaded') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          sessionStorage.getItem('nocturn-reduced')) d.classList.add('no-preload');
+    } catch (e) {}
+    d.classList.add('home-intro');
+    // Failsafe: never leave the page covered if a script fails to load.
+    setTimeout(function () {
+      if (d.classList.contains('home-ready')) return;
+      d.classList.remove('home-intro', 'is-locked');
+      d.classList.add('no-preload');
+    }, 6000);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Big+Shoulders+Stencil+Display:wght@800&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231c1c1a%27/%3E%3Cpath d=%27M8 25V7h4l8 11V7h4v18h-4l-8-11v11z%27 fill=%27%23ff4f00%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="js/products.js"></script>
+<script defer src="js/art.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/home.js"></script>
+</head>
+<body data-page="home">
+
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__half preloader__half--top">
+    <div class="preloader__content"><span class="preloader__count stencil">000</span><p class="preloader__type mono"><span class="preloader__text"></span><span class="preloader__caret"></span></p></div>
+  </div>
+  <div class="preloader__half preloader__half--bottom">
+    <div class="preloader__content"><span class="preloader__count stencil">000</span><p class="preloader__type mono"><span class="preloader__text"></span><span class="preloader__caret"></span></p></div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- B. Hero -->
+  <section class="hero frame" data-coord-tl="N 07 / 01" data-coord-br="51.5072 N / 0.1276 W" aria-labelledby="hero-title">
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__line"><span data-intro>Night</span></span>
+      <span class="hero__line hero__line--2"><span data-intro>Shift</span></span>
+    </h1>
+
+    <div class="hero__shoe">
+      <div class="hero__shadow" data-intro><span></span></div>
+      <div class="hero__shoe-drop" data-intro>
+        <div class="hero__shoe-bob">
+          <div class="art hero__art" id="hero-art"></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="tape tape--lg hero__tape" style="--rot:-5deg" data-intro data-slap>Drop 07</span>
+    <span class="sticker sticker--signal sticker--round hero__sticker" style="--rot:9deg" data-intro data-slap>500 pairs</span>
+    <span class="sticker sticker--chalk hero__code" style="--rot:-3deg" data-intro data-slap>NX-07-CNC</span>
+
+    <div class="hero__foot">
+      <div class="hero__count" role="timer" data-intro>
+        <span class="mono hero__count-label" data-countdown-label>Drops in</span>
+        <span class="mono hero__count-digits" data-countdown aria-hidden="true">07 : 00 : 00 : 00</span>
+        <span class="visually-hidden" data-countdown-sr></span>
+      </div>
+      <div class="hero__ctas" data-intro>
+        <a class="btn btn--primary btn--lg" href="shop.html" data-cursor="View">Shop Drop 07</a>
+        <a class="link" href="lookbook.html">See the lookbook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. Marquee -->
+  <div data-marquee></div>
+
+  <!-- D. Exploded sneaker -->
+  <section class="explode section--dark" id="explode" aria-labelledby="explode-title">
+    <div class="explode__pin frame" data-coord-tl="N 07 / 02" data-coord-br="NX-07 / exploded">
+      <div class="explode__head">
+        <h2 class="explode__title spray" id="explode-title">Built in seven layers</h2>
+        <p class="explode__intro">Outsole to pull tab. Every layer does one job, and nothing on it is there for show.</p>
+      </div>
+      <div class="explode__stage">
+        <div class="explode__box">
+          <div class="art explode__art" id="explode-art"></div>
+          <svg class="explode__lines" viewBox="0 0 600 300" aria-hidden="true" focusable="false"></svg>
+          <div class="explode__callouts" aria-hidden="true"></div>
+        </div>
+      </div>
+      <ol class="explode__list mono" role="list" aria-label="The seven layers"></ol>
+      <dl class="explode__specs mono">
+        <div><dt>Weight</dt><dd>310 g</dd></div>
+        <div><dt>Drop</dt><dd>8 mm</dd></div>
+        <div><dt>Batch</dt><dd>07</dd></div>
+        <div><dt>Run</dt><dd>500 pairs</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- E. Colorway switcher -->
+  <section class="cw frame" id="colorways" data-coord-tl="N 07 / 03" data-coord-br="3 colorways" aria-labelledby="cw-title">
+    <div class="cw__tints" aria-hidden="true">
+      <span class="cw__tint is-active" data-tint="concrete"></span>
+      <span class="cw__tint" data-tint="rust-signal"></span>
+      <span class="cw__tint" data-tint="glacier"></span>
+    </div>
+    <div class="cw__inner container">
+      <div class="cw__stage">
+        <p class="cw__ghost" aria-hidden="true"><span class="cw__ghost-word">Concrete</span></p>
+        <div class="art cw__art" id="cw-art"></div>
+      </div>
+      <div class="cw__panel">
+        <h2 class="cw__title" id="cw-title">Pick your shift</h2>
+        <p class="cw__sub mono">NX-07 Runner / three colorways / $185</p>
+        <div class="cw__swatches" role="group" aria-label="Colorway"></div>
+        <div class="cw__buy">
+          <button class="btn btn--primary btn--lg" type="button" id="cw-add" data-cursor="Add">Add to cart</button>
+          <p class="mono cw__size" id="cw-size">Size EU 42</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. Hoodie horizontal track -->
+  <section class="hoodie section--dark" id="hoodie" aria-labelledby="hoodie-title">
+    <div class="hoodie__pin">
+      <div class="hoodie__head container">
+        <h2 class="hoodie__title spray" id="hoodie-title">Night Shift Hoodie</h2>
+        <p class="mono hoodie__meta">NS-07-HDY / 480gsm / $120 / <a href="product.html?id=night-shift-hoodie">Shop the hoodie</a></p>
+      </div>
+      <div class="hoodie__viewport" tabindex="0" aria-label="Hoodie views, scroll to move through them">
+        <ol class="hoodie__track" role="list">
+          <li class="hoodie__panel hoodie__panel--concrete">
+            <span class="tape hoodie__tape" style="--rot:-4deg">01 / Front</span>
+            <div class="art hoodie__art" data-view="front"></div>
+            <p class="mono hoodie__spec">Boxy body, dropped shoulder. 480gsm loopback fleece, brushed inside.</p>
+          </li>
+          <li class="hoodie__panel hoodie__panel--signal">
+            <span class="tape hoodie__tape" style="--rot:3deg">02 / Back</span>
+            <div class="art hoodie__art" data-view="back"></div>
+            <p class="mono hoodie__spec">Puff print back graphic. Raised 1.5 mm, cured twice.</p>
+          </li>
+          <li class="hoodie__panel hoodie__panel--chalk">
+            <span class="tape hoodie__tape" style="--rot:-2deg">03 / Detail</span>
+            <div class="art hoodie__art" data-view="detail"></div>
+            <p class="mono hoodie__spec">Rib cuff, 9 cm. Flat waxed drawstring, metal tips.</p>
+          </li>
+          <li class="hoodie__panel hoodie__panel--fit">
+            <span class="tape hoodie__tape" style="--rot:5deg">04 / Fit</span>
+            <div class="hoodie__fit">
+              <h3 class="hoodie__fit-title">Size and fit</h3>
+              <table class="hoodie__table mono">
+                <caption class="visually-hidden">Night Shift Hoodie measurements in centimetres</caption>
+                <thead><tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th><th scope="col">Sleeve</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">XS</th><td>56</td><td>66</td><td>58</td></tr>
+                  <tr><th scope="row">S</th><td>59</td><td>68</td><td>59</td></tr>
+                  <tr><th scope="row">M</th><td>62</td><td>70</td><td>60</td></tr>
+                  <tr><th scope="row">L</th><td>65</td><td>72</td><td>61</td></tr>
+                  <tr><th scope="row">XL</th><td>68</td><td>74</td><td>62</td></tr>
+                  <tr><th scope="row">XXL</th><td>71</td><td>76</td><td>63</td></tr>
+                </tbody>
+              </table>
+              <p class="mono hoodie__spec">Cut boxy. Take your usual size, or one down for a cleaner line.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="hoodie__progress container" aria-hidden="true"><span class="hoodie__bar"><span class="hoodie__fill"></span></span></div>
+    </div>
+  </section>
+
+  <!-- G. Lookbook teaser -->
+  <section class="teaser frame" id="teaser" data-coord-tl="N 07 / 04" data-coord-br="Lookbook / 9 looks" aria-labelledby="teaser-title">
+    <div class="teaser__head container">
+      <h2 class="teaser__title" id="teaser-title">The lookbook <span class="stencil teaser__num">07</span></h2>
+      <p class="teaser__intro">Nine frames shot between one and five in the morning. Streetlight, wet tarmac, the last train out.</p>
+    </div>
+    <div class="teaser__stage" aria-hidden="true">
+      <figure class="teaser__card teaser__card--asphalt">
+        <span class="teaser__word">After hours</span>
+        <div class="art teaser__art" data-art="night-shift-hoodie:asphalt:front"></div>
+        <span class="tape tape--strip teaser__strip" style="--rot:-6deg"></span>
+        <figcaption class="mono teaser__cap">Look 01: Hoodie Asphalt, Cargo 07</figcaption>
+      </figure>
+      <figure class="teaser__card teaser__card--signal">
+        <span class="teaser__word">Last train</span>
+        <div class="art teaser__art teaser__art--shoe" data-art="nx-07-runner:concrete:side"></div>
+        <span class="sticker sticker--chalk teaser__sticker" style="--rot:8deg">500 pairs</span>
+        <figcaption class="mono teaser__cap">Look 03: NX-07 Concrete, Shift Tee</figcaption>
+      </figure>
+      <figure class="teaser__card teaser__card--glacier">
+        <span class="teaser__word">City glow</span>
+        <div class="art teaser__art" data-art="night-cap:signal:front"></div>
+        <span class="tape tape--strip teaser__strip" style="--rot:5deg"></span>
+        <figcaption class="mono teaser__cap">Look 05: Night Cap Signal, Utility Tote</figcaption>
+      </figure>
+    </div>
+    <div class="teaser__cta container">
+      <a class="btn btn--primary btn--lg" href="lookbook.html" data-cursor="View">Open lookbook</a>
+    </div>
+  </section>
+
+  <!-- H. Drop alerts band -->
+  <section class="band" aria-labelledby="band-title">
+    <div class="band__inner container">
+      <h2 class="band__title" id="band-title">Don't miss 08</h2>
+      <div class="band__body">
+        <p class="band__text">Drop 08 lands in spring. One email the night before. Nothing else.</p>
+        <form class="alerts-form band__form" data-alerts novalidate>
+          <label class="visually-hidden" for="band-email">Email address</label>
+          <input class="input" id="band-email" type="email" name="email" placeholder="you@domain.com" autocomplete="email" required>
+          <button class="btn band__btn" type="submit">Get drop alerts</button>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

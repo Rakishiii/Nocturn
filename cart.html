@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | NOCTURN</title>
+<meta name="description" content="Your NOCTURN cart.">
+<meta name="theme-color" content="#1c1c1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Big+Shoulders+Stencil+Display:wght@800&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231c1c1a%27/%3E%3Cpath d=%27M8 25V7h4l8 11V7h4v18h-4l-8-11v11z%27 fill=%27%23ff4f00%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/products.js"></script>
+<script defer src="js/art.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/cart.js"></script>
+</head>
+<body data-page="cart">
+<main id="main" class="cart-page container">
+  <header class="cart-head">
+    <h1 class="cart-head__title" id="cart-title">Cart</h1>
+    <p class="mono cart-head__count" id="cart-count" aria-live="polite"></p>
+  </header>
+
+  <div class="cart-layout" id="cart-full" hidden>
+    <section class="cart-lines" aria-labelledby="cart-title">
+      <div class="cart-lines__head mono" aria-hidden="true">
+        <span>Item</span><span>Quantity</span><span>Total</span>
+      </div>
+      <ul class="cart-lines__list" id="cart-list" role="list"></ul>
+    </section>
+
+    <aside class="cart-summary" aria-labelledby="summary-title">
+      <span class="tape cart-summary__tape" aria-hidden="true">Order 07</span>
+      <h2 class="cart-summary__title" id="summary-title">Summary</h2>
+
+      <div class="ship-bar cart-summary__ship">
+        <p class="ship-bar__text" id="cart-ship-text"></p>
+        <div class="ship-bar__track" aria-hidden="true"><span class="ship-bar__fill" id="cart-ship-fill"></span></div>
+      </div>
+
+      <dl class="cart-summary__rows mono">
+        <div><dt>Subtotal</dt><dd id="sum-subtotal"></dd></div>
+        <div id="sum-discount-row" hidden><dt>Promo NIGHT07 (10%)</dt><dd id="sum-discount"></dd></div>
+        <div><dt>Shipping</dt><dd id="sum-shipping"></dd></div>
+        <div class="cart-summary__total"><dt>Estimated total</dt><dd id="sum-total"></dd></div>
+      </dl>
+
+      <form class="promo" id="promo-form" novalidate>
+        <label class="mono promo__label" for="promo-input">Promo code</label>
+        <div class="promo__row">
+          <input class="input promo__input" id="promo-input" name="promo" autocomplete="off" spellcheck="false" aria-describedby="promo-msg">
+          <button class="btn btn--ghost promo__btn" type="submit">Apply</button>
+        </div>
+        <p class="form-msg" id="promo-msg" role="status"></p>
+      </form>
+
+      <button class="btn btn--primary btn--lg btn--block" type="button" id="cart-checkout" data-cursor="Add">Checkout</button>
+      <p class="form-msg cart-summary__demo" id="cart-demo-msg" role="status"></p>
+      <p class="mono cart-summary__note">Taxes calculated at checkout. Ships in 2-4 days.</p>
+    </aside>
+  </div>
+
+  <section class="cart-empty" id="cart-empty" hidden aria-labelledby="cart-title">
+    <div class="cart-empty__art" id="cart-empty-art"></div>
+    <span class="sticker sticker--signal cart-empty__sticker" aria-hidden="true">0 pairs</span>
+    <p class="cart-empty__text">Nothing here yet. Drop 07 is 500 pairs deep.</p>
+    <a class="btn btn--primary btn--lg" href="shop.html" data-cursor="View">Shop Drop 07</a>
+  </section>
+</main>
+</body>
+</html>
