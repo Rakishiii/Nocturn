@@ -249,7 +249,9 @@
   // then settles on the next or previous panel. Vertical swipes stay native page scrolls.
   var sw = null;
   hViewport.addEventListener('touchstart', function (e) {
-    if (!hoodieST || e.touches.length !== 1) { sw = null; return; }
+    // only while the section is pinned: earlier, a sideways swipe would yank the page down to the pin
+    var y = window.scrollY;
+    if (!hoodieST || y < hoodieST.start - 2 || y > hoodieST.end + 2 || e.touches.length !== 1) { sw = null; return; }
     var t = e.touches[0];
     sw = { x: t.clientX, y: t.clientY, top: window.scrollY, from: Math.round(hoodieST.progress * hLast()), axis: null, dx: 0 };
   }, { passive: true });

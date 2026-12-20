@@ -542,7 +542,7 @@
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var undoToast = null;
   doc.addEventListener('keydown', function (e) {
-    if (!undoToast || e.key.toLowerCase() !== 'z' || e.shiftKey || e.altKey || !(IS_MAC ? e.metaKey : e.ctrlKey)) return;
+    if (!undoToast || (e.key || '').toLowerCase() !== 'z' || e.shiftKey || e.altKey || !(IS_MAC ? e.metaKey : e.ctrlKey)) return;
     if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     e.preventDefault();
     undoToast.run();
